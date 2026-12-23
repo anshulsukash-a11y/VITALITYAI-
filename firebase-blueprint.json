@@ -1,0 +1,139 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile with body measurements, goals and preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The unique ID of the user." },
+        "name": { "type": "string", "description": "Display name of the user." },
+        "age": { "type": "number", "description": "Age in years." },
+        "gender": { "type": "string", "description": "Gender of the user." },
+        "height": { "type": "number", "description": "Height in centimeters." },
+        "weight": { "type": "number", "description": "Weight in kilograms." },
+        "bmi": { "type": "number", "description": "Calculated Body Mass Index." },
+        "bodyFatPct": { "type": "number", "description": "Estimated clinical body fat percentage." },
+        "heartRate": { "type": "number", "description": "Resting or live wearable heart rate in BPM." },
+        "spo2": { "type": "number", "description": "Blood oxygen saturation percentage." },
+        "connectedDeviceName": { "type": "string", "description": "Name of connected wearable or cloud health source." },
+        "lastHealthSync": { "type": "string", "description": "ISO timestamp of last health data sync." },
+        "activityLevel": { "type": "string", "description": "User activity level: sedentary, light, moderate, active, very_active." },
+        "targetWeight": { "type": "number", "description": "Target weight in kilograms." },
+        "stepGoal": { "type": "number", "description": "Daily steps goal." },
+        "waterGoal": { "type": "number", "description": "Daily water intake goal in ml." },
+        "calorieGoal": { "type": "number", "description": "Daily calorie intake target." },
+        "createdAt": { "type": "string", "description": "ISO date string of profile creation." }
+      },
+      "required": ["userId", "name", "height", "weight"]
+    },
+    "DailyLog": {
+      "title": "DailyLog",
+      "description": "Daily aggregated metrics of steps, water, sleep, calories.",
+      "type": "object",
+      "properties": {
+        "logId": { "type": "string", "description": "Unique key (often YYYY-MM-DD)." },
+        "userId": { "type": "string", "description": "Owner of this log." },
+        "date": { "type": "string", "description": "Date format YYYY-MM-DD." },
+        "steps": { "type": "number", "description": "Step count for this day." },
+        "waterIntake": { "type": "number", "description": "Water consumed in ml." },
+        "caloriesBurned": { "type": "number", "description": "Estimated calories burned." },
+        "caloriesConsumed": { "type": "number", "description": "Calories consumed from food." },
+        "activeMinutes": { "type": "number", "description": "Total active duration in minutes." },
+        "avgWalkingSpeed": { "type": "number", "description": "Average walking speed in km/h." },
+        "lastUpdated": { "type": "string", "description": "ISO date of last update." }
+      },
+      "required": ["logId", "userId", "date"]
+    },
+    "WaterEntry": {
+      "title": "WaterEntry",
+      "description": "Individual logging of water consumed.",
+      "type": "object",
+      "properties": {
+        "entryId": { "type": "string", "description": "Unique ID." },
+        "userId": { "type": "string", "description": "Owner of entry." },
+        "amount": { "type": "number", "description": "Water volume in ml." },
+        "timestamp": { "type": "string", "description": "ISO timestamp." }
+      },
+      "required": ["entryId", "userId", "amount", "timestamp"]
+    },
+    "WalkEntry": {
+      "title": "WalkEntry",
+      "description": "Individual recorded walking sessions.",
+      "type": "object",
+      "properties": {
+        "walkId": { "type": "string", "description": "Unique ID." },
+        "userId": { "type": "string", "description": "Owner of entry." },
+        "durationSeconds": { "type": "number", "description": "Duration of walk." },
+        "steps": { "type": "number", "description": "Steps taken during walk." },
+        "averageSpeed": { "type": "number", "description": "Average speed in km/h." },
+        "distanceKm": { "type": "number", "description": "Distance covered in km." },
+        "calories": { "type": "number", "description": "Estimated calories burned." },
+        "timestamp": { "type": "string", "description": "ISO timestamp." }
+      },
+      "required": ["walkId", "userId", "durationSeconds", "steps", "timestamp"]
+    },
+    "ExercisePlan": {
+      "title": "ExercisePlan",
+      "description": "A generated workout plan.",
+      "type": "object",
+      "properties": {
+        "planId": { "type": "string", "description": "Unique plan ID." },
+        "userId": { "type": "string", "description": "Owner user ID." },
+        "title": { "type": "string", "description": "Title of the workout plan." },
+        "description": { "type": "string", "description": "Detailed description." },
+        "durationWeeks": { "type": "number", "description": "Plan duration." },
+        "difficulty": { "type": "string", "description": "Beginner, Intermediate, Advanced." },
+        "exercises": { "type": "string", "description": "Serialized exercises as JSON string." },
+        "createdAt": { "type": "string", "description": "ISO date of creation." },
+        "isActive": { "type": "boolean", "description": "If this is the active plan." }
+      },
+      "required": ["planId", "userId", "title", "exercises"]
+    },
+    "FoodAnalysis": {
+      "title": "FoodAnalysis",
+      "description": "Log of dietary image analysis with calories and health feedback.",
+      "type": "object",
+      "properties": {
+        "analysisId": { "type": "string", "description": "Unique ID." },
+        "userId": { "type": "string", "description": "Owner user ID." },
+        "imageUrl": { "type": "string", "description": "Base64 or external url." },
+        "foodName": { "type": "string", "description": "Identified food item." },
+        "calories": { "type": "number", "description": "Calorie estimate." },
+        "protein": { "type": "number", "description": "Protein in grams." },
+        "carbs": { "type": "number", "description": "Carbohydrates in grams." },
+        "fat": { "type": "number", "description": "Fats in grams." },
+        "dietType": { "type": "string", "description": "Diet classification (e.g., keto, balanced)." },
+        "isHealthy": { "type": "boolean", "description": "Is this recommended for user's goals." },
+        "recommendation": { "type": "string", "description": "Personalized coaching feedback." },
+        "timestamp": { "type": "string", "description": "ISO timestamp." }
+      },
+      "required": ["analysisId", "userId", "foodName", "calories", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "User profile database"
+    },
+    "/users/{userId}/dailyLogs/{logId}": {
+      "schema": { "$ref": "DailyLog" },
+      "description": "Aggregated stats for each day"
+    },
+    "/users/{userId}/waterEntries/{entryId}": {
+      "schema": { "$ref": "WaterEntry" },
+      "description": "Water logging individual entries"
+    },
+    "/users/{userId}/walkEntries/{walkId}": {
+      "schema": { "$ref": "WalkEntry" },
+      "description": "Walking session recordings"
+    },
+    "/users/{userId}/exercisePlans/{planId}": {
+      "schema": { "$ref": "ExercisePlan" },
+      "description": "Generated and customized exercise plans"
+    },
+    "/users/{userId}/foodAnalyses/{analysisId}": {
+      "schema": { "$ref": "FoodAnalysis" },
+      "description": "Dietary food image analysis sessions"
+    }
+  }
+}

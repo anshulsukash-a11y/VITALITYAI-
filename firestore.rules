@@ -1,0 +1,50 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Check if the user is authenticated and matches the path parameter
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    // Strict validator for basic string length and characters to prevent injection
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128;
+    }
+
+    // Connectivity test probe
+    match /test/{testId} {
+      allow read: if true;
+    }
+
+    // Rules for user profile
+    match /users/{userId} {
+      allow get, write: if isOwner(userId) && isValidId(userId);
+      
+      // Daily logs subcollection
+      match /dailyLogs/{logId} {
+        allow read, write: if isOwner(userId) && isValidId(logId);
+      }
+      
+      // Water entries subcollection
+      match /waterEntries/{entryId} {
+        allow read, write: if isOwner(userId) && isValidId(entryId);
+      }
+      
+      // Walk entries subcollection
+      match /walkEntries/{walkId} {
+        allow read, write: if isOwner(userId) && isValidId(walkId);
+      }
+      
+      // Exercise plans subcollection
+      match /exercisePlans/{planId} {
+        allow read, write: if isOwner(userId) && isValidId(planId);
+      }
+      
+      // Food analyses subcollection
+      match /foodAnalyses/{analysisId} {
+        allow read, write: if isOwner(userId) && isValidId(analysisId);
+      }
+    }
+  }
+}

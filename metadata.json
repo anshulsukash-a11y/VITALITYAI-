@@ -1,0 +1,8 @@
+{
+  "name": "AI Fitness Personal Trainer",
+  "description": "A comprehensive fitness tracker and AI personal trainer that tracks steps, walking speed, water intake, calculates BMI, creates custom exercise plans, and analyzes food images to estimate calories and offer personalized nutrition coaching.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
